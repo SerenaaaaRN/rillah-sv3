@@ -23,7 +23,7 @@
 
 		<div class="mt-6 flex flex-wrap gap-3">
 			<Button href="#" target="_blank" size="sm">
-				See Resume
+				See my Blog
 				<ArrowSquareOutIcon class="size-3" />
 			</Button>
 		</div>

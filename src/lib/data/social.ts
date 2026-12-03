@@ -32,3 +32,6 @@ export const media_socials: MediaSocial[] = [
 		icon: XLogo
 	}
 ];
+
+export const link_cv =
+	'https://drive.google.com/file/d/19u-mqLcmahVE15rQI_vyVBwc99C01XCr/view?usp=sharing';

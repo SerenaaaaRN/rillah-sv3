@@ -1,9 +1,10 @@
 <script lang="ts">
 	import ArrowRight from 'phosphor-svelte/lib/ArrowRight';
+	import FileText from 'phosphor-svelte/lib/FileText';
 	import BlurFade from '#lib/components/shared/blur-fade.svelte';
 	import Eyebrow from '#lib/components/shared/eyebrow.svelte';
 	import { Button } from '#lib/components/ui/button/index.js';
-	import { media_socials } from '#lib/data/social.js';
+	import { link_cv, media_socials } from '#lib/data/social.js';
 	import TypingAnimation from './typing-animation.svelte';
 
 	const roles = ['Data Science Enthusiast ', 'Software Engineer Student', 'CS Student'];
@@ -60,7 +61,10 @@
 						View My Work
 						<ArrowRight class="size-4" />
 					</Button>
-					<Button variant="outline" href="/blog">View My Blog</Button>
+					<Button variant="outline" href={link_cv} target="_blank">
+						View My Resume
+						<FileText class="size-4" />
+					</Button>
 				</div>
 			</div>
 
@@ -70,15 +74,15 @@
 					<Eyebrow>Find me on</Eyebrow>
 					<div class="flex flex-wrap items-center gap-2">
 						{#each media_socials as social (social.title)}
-							<a
+							<Button
 								href={social.href}
+								variant="outline"
+								size="icon"
 								target="_blank"
 								rel="noopener noreferrer"
-								class="rounded-lg border border-border bg-background p-2.5 transition-colors hover:border-foreground/20 hover:bg-accent hover:text-primary"
-								title={social.title}
 							>
 								<social.icon class="size-4" />
-							</a>
+							</Button>
 						{/each}
 					</div>
 				</div>
