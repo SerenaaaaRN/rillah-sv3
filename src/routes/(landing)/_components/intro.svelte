@@ -3,6 +3,7 @@
 	import FileText from 'phosphor-svelte/lib/FileText';
 	import BlurFade from '#lib/components/shared/blur-fade.svelte';
 	import Eyebrow from '#lib/components/shared/eyebrow.svelte';
+	import HeroWordmark from '#lib/components/shared/hero-wordmark.svelte';
 	import { Button } from '#lib/components/ui/button/index.js';
 	import { link_cv, media_socials } from '#lib/data/social.js';
 	import TypingAnimation from './typing-animation.svelte';
@@ -25,14 +26,12 @@
 			</div>
 
 			<div class="animate-fade-in-up" style="animation-delay: 100ms">
-				<h1
-					class="font-display text-3xl leading-[1.05] font-bold tracking-tight text-balance sm:text-4xl md:text-5xl"
-				>
-					Hi, I'm Rillah
-				</h1>
+				<HeroWordmark
+					text="Hi, I'm Rillah"
+					class="text-3xl leading-[1.05] tracking-tight text-balance sm:text-4xl md:text-5xl"
+				/>
 			</div>
 
-			<!-- typing -->
 			<div class="animate-fade-in-up" style="animation-delay: 200ms">
 				<div class="flex min-w-0 items-center gap-2 text-sm">
 					<span class="shrink-0 text-muted-foreground">I'm a</span>
@@ -43,7 +42,6 @@
 				</div>
 			</div>
 
-			<!-- Bio -->
 			<div class="animate-fade-in-up" style="animation-delay: 300ms">
 				<p class="max-w-xl text-xs leading-relaxed text-muted-foreground sm:text-sm">
 					CS undergraduate diving deep into applied Deep Learning, Natural Language and Software
@@ -52,7 +50,6 @@
 				</p>
 			</div>
 
-			<!-- CTA -->
 			<div class="animate-fade-in-up" style="animation-delay: 400ms">
 				<div class="flex flex-wrap gap-3">
 					<Button href="/projects">
@@ -66,7 +63,6 @@
 				</div>
 			</div>
 
-			<!-- Social -->
 			<div class="animate-fade-in-up" style="animation-delay: 500ms">
 				<div class="flex min-w-0 flex-wrap items-center gap-3">
 					<Eyebrow>Find me on</Eyebrow>
@@ -86,7 +82,6 @@
 				</div>
 			</div>
 
-			<!-- Stat strip -->
 			<div class="animate-fade-in-up" style="animation-delay: 600ms">
 				<dl class="grid grid-cols-2 border-y border-border sm:grid-cols-4">
 					{#each HERO_STATS as item (item.label)}

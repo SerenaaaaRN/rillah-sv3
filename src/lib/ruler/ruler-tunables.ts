@@ -1,5 +1,3 @@
-// Shipped defaults from ArtCraft's ruler-tunables.ts. No dev tuner UI here.
-
 export const rulerLayout = {
 	side: 'right' as const,
 	edgePad: 12,

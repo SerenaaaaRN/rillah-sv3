@@ -1,7 +1,3 @@
-// Shared vocabulary for the scroll ruler instrument.
-// Ported from ArtCraft's ruler-shared.ts (storytold/artcraft-services).
-
-/** Height of the sticky nav. The needle travels over [NAV_H, viewport bottom]. */
 export const NAV_H = 48;
 
 export type RulerMode = 'full' | 'static';
@@ -41,6 +37,7 @@ export const heroWordmark: {
 	baseX: number[];
 	baseDocY: number[];
 	fontPx: number;
+	fontWeight: number;
 	metrics: WordMetrics;
 } = {
 	ready: false,
@@ -49,6 +46,7 @@ export const heroWordmark: {
 	baseX: [],
 	baseDocY: [],
 	fontPx: 0,
+	fontWeight: 750,
 	metrics: { adv: [], cum: [], total: 0 }
 };
 

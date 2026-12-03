@@ -1,5 +1,3 @@
-// Section roster for the landing page's scroll ruler. IDs match <section id>.
-
 export const HERO_SECTION_ID = 'intro';
 
 export const RULER_SECTIONS = [

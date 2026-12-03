@@ -10,7 +10,6 @@
 		clamp01,
 		easeOutExpo,
 		frostMask,
-		NAV_H,
 		railOccupancy,
 		rulerMap,
 		rulerZoom,
@@ -98,7 +97,7 @@
 				bottom: rect.bottom + window.scrollY,
 				isHero: s.id === HERO_SECTION_ID
 			};
-		}).filter((s): s is MeasuredSection => s !== null);
+		}).filter((s) => s !== null);
 	};
 
 	const scheduleZoom = (on: boolean) => {
@@ -327,7 +326,6 @@
 	});
 
 	$effect(() => {
-		mode;
 		measure();
 	});
 

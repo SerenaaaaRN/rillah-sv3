@@ -8,15 +8,15 @@ const subscribers = new Set<FrameFn>();
 let raf = 0;
 let last = 0;
 
-function loop(time: number) {
+const loop = (time: number) => {
 	const dt = last ? Math.min((time - last) / 1000, 0.1) : 0.016;
 	last = time;
 	lenisRef.current?.raf(time);
 	for (const fn of subscribers) fn(time, dt);
 	raf = requestAnimationFrame(loop);
-}
+};
 
-export function subscribeFrame(fn: FrameFn): () => void {
+export const subscribeFrame = (fn: FrameFn) => {
 	subscribers.add(fn);
 	if (!raf) {
 		last = 0;
@@ -29,4 +29,4 @@ export function subscribeFrame(fn: FrameFn): () => void {
 			raf = 0;
 		}
 	};
-}
+};

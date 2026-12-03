@@ -31,6 +31,8 @@
 	type WordRefs = { letters: HTMLSpanElement[]; hit: HTMLAnchorElement | null };
 	const wordRefs: WordRefs[] = [];
 
+	const DISPLAY_WEIGHT = 620;
+
 	let metrics = $state<Record<string, WordMetrics> | null>(null);
 	let topPoolEl = $state<HTMLDivElement | undefined>(undefined);
 	let bottomPoolEl = $state<HTMLDivElement | undefined>(undefined);
@@ -55,8 +57,7 @@
 	});
 
 	$effect(() => {
-		labelsKey;
-		if (mode !== 'full') return;
+		if (mode !== 'full' || !labelsKey) return;
 		let cancelled = false;
 		const run = () => {
 			if (cancelled) return;
@@ -75,6 +76,7 @@
 			el.style.transform = '';
 			el.style.fontWeight = '';
 			el.style.opacity = '1';
+			el.style.color = '';
 		}
 	});
 
@@ -106,7 +108,7 @@
 		const zoomE = easeInOutCubic(rulerZoom.p);
 
 		const phases = sections.map((s, wi) => {
-			const m = s.isHero && heroWordmark.ready ? heroWordmark.metrics : metrics[s.label];
+			const m = s.isHero && heroWordmark.ready ? heroWordmark.metrics : metrics?.[s.label];
 			const rideLen = (m?.total ?? 0) * hp * rs;
 			const v = s.anchor - scrollY + drift;
 			let flipP: number;
@@ -197,7 +199,7 @@
 		for (let wi = 0; wi < sections.length; wi++) {
 			const s = sections[wi];
 			const heroDrive = s.isHero && heroWordmark.ready;
-			const m = heroDrive ? heroWordmark.metrics : metrics[s.label];
+			const m = heroDrive ? heroWordmark.metrics : metrics?.[s.label];
 			const refs = wordRefs[wi];
 			if (!m || !refs || (s.isHero && !heroDrive)) continue;
 			if (s.isHero && heroWordmark.forming) continue;
@@ -287,7 +289,9 @@
 					el.style.transform = `translate3d(${x - heroWordmark.baseX[i]}px, ${
 						y - (heroWordmark.baseDocY[i] - scrollY)
 					}px, 0) rotate(${rot}deg) scale(${scale * scaleFix})`;
-					el.style.fontWeight = String(Math.round(620 - (620 - 750) * (flipP > 0 ? e : 0)));
+					const wp = flipP > 0 ? e : 0;
+					const w0 = heroWordmark.fontWeight;
+					el.style.fontWeight = String(Math.round(w0 - (w0 - DISPLAY_WEIGHT) * wp));
 				} else {
 					el.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%) rotate(${rot}deg) scale(${scale})`;
 				}
@@ -450,7 +454,7 @@
 	{#if mode === 'static'}
 		<nav
 			aria-label="Section navigation"
-			class="pointer-events-auto fixed right-[72px] bottom-9 z-40 text-right"
+			class="pointer-events-auto fixed right-18 bottom-9 z-40 text-right"
 		>
 			<ul class="flex flex-col gap-1.5">
 				{#each sections as s (s.id)}
@@ -471,7 +475,7 @@
 		{@const poolW =
 			Math.max(
 				260,
-				...sections.map((s) => (metrics[s.label]?.total ?? 0) * rulerLayout.headingPx)
+				...sections.map((s) => (metrics?.[s.label]?.total ?? 0) * rulerLayout.headingPx)
 			) +
 			rulerLayout.railW +
 			rulerLayout.textPad +
@@ -484,7 +488,7 @@
 			rulerLayout.headingPx +
 			rulerLook.poolPad}
 		{@const bottomPoolH = rulerLayout.queuePad + n * rulerLayout.queueSlot + rulerLook.poolPad}
-		<div aria-hidden="true" class="pointer-events-none fixed inset-0 z-[39]">
+		<div aria-hidden="true" class="pointer-events-none fixed inset-0 z-39">
 			<div
 				bind:this={topPoolEl}
 				class="absolute top-0 right-0"
