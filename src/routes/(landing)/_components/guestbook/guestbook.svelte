@@ -20,8 +20,8 @@
 	let notice = $state<string | null>(null);
 </script>
 
-<BlurFade delay={0.25} inView>
-	<section id="guestbook" class="mt-10 scroll-mt-20">
+<section id="comments" class="mt-10 scroll-section">
+	<BlurFade delay={0.25} inView>
 		<SectionHeading.Root class="mb-8">
 			<SectionHeading.Eyebrow>Guestbook</SectionHeading.Eyebrow>
 			<SectionHeading.Title>
@@ -58,5 +58,5 @@
 			</form>
 			<MessageList {entries} />
 		</div>
-	</section>
-</BlurFade>
+	</BlurFade>
+</section>

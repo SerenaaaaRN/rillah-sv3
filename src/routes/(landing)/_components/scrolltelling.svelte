@@ -4,7 +4,11 @@
 	import { cn } from '#lib/utils.js';
 </script>
 
-<section aria-label="How I work" class="mx-auto mt-16 max-w-4xl space-y-10 md:mt-24 md:space-y-14">
+<section
+	id="story"
+	aria-label="How I work"
+	class="mx-auto mt-16 max-w-4xl scroll-section space-y-10 md:mt-24 md:space-y-14"
+>
 	{#each SCENES as scene, i (scene.id)}
 		{@const flipped = i % 2 === 1}
 		<BlurFade inView delay={0}>

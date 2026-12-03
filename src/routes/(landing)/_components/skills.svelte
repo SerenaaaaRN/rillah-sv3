@@ -17,73 +17,77 @@
 	let showDetail = $state(false);
 </script>
 
-<BlurFade delay={0.25} inView>
-	<div class="mt-10">
-		<div class="mb-6 flex items-start justify-between gap-4">
-			<SectionHeading.Root>
-				<SectionHeading.Eyebrow>Toolkit</SectionHeading.Eyebrow>
-				<SectionHeading.Title
-					>Skills<SectionHeading.Accent>& stack</SectionHeading.Accent></SectionHeading.Title
+<section id="skills" class="scroll-section">
+	<BlurFade delay={0.25} inView>
+		<div class="mt-10">
+			<div class="mb-6 flex items-start justify-between gap-4">
+				<SectionHeading.Root>
+					<SectionHeading.Eyebrow>Toolkit</SectionHeading.Eyebrow>
+					<SectionHeading.Title
+						>Skills<SectionHeading.Accent>& stack</SectionHeading.Accent></SectionHeading.Title
+					>
+					<SectionHeading.Description
+						>{skillsStats.totalSkills} skills across {skillsStats.totalCategories} categories.</SectionHeading.Description
+					>
+				</SectionHeading.Root>
+				<Button
+					variant="outline"
+					size="sm"
+					onclick={() => (showDetail = !showDetail)}
+					class="flex shrink-0 items-center gap-2"
 				>
-				<SectionHeading.Description
-					>{skillsStats.totalSkills} skills across {skillsStats.totalCategories} categories.</SectionHeading.Description
-				>
-			</SectionHeading.Root>
-			<Button
-				variant="outline"
-				size="sm"
-				onclick={() => (showDetail = !showDetail)}
-				class="flex shrink-0 items-center gap-2"
-			>
-				{#if showDetail}
-					<CaretUp class="h-4 w-4" />
-					Show Less
-				{:else}
-					<CaretDown class="h-4 w-4" />
-					Show All
-				{/if}
-			</Button>
-		</div>
-
-		<div class="relative mb-8 w-full flex-col">
-			<Marquee duration="25s">
-				{#each skills_data_top as skill (skill)}
-					<Badge variant="secondary" size="md" class="mx-1">{skill}</Badge>
-				{/each}
-			</Marquee>
-			<Marquee reverse duration="25s">
-				{#each skills_data_bottom as skill (skill)}
-					<Badge variant="secondary" size="md" class="mx-1">{skill}</Badge>
-				{/each}
-			</Marquee>
-		</div>
-
-		{#if showDetail}
-			<div class="grid animate-fade-in-up grid-cols-1 gap-3 md:grid-cols-2 md:gap-4 lg:grid-cols-3">
-				{#each skills_data as category (category.name)}
-					<Card class="h-full hover:border-foreground/20">
-						<CardHeader class="p-4 pb-3">
-							<CardTitle
-								class="flex items-center justify-between gap-2 font-display text-sm font-bold tracking-tight"
-							>
-								<div class="flex items-center gap-2">
-									<category.icon size={20} weight="bold" class="text-foreground/80" />
-									{category.name}
-								</div>
-
-								<Badge variant="secondary" size="md">{category.skills.length}</Badge>
-							</CardTitle>
-						</CardHeader>
-						<CardContent class="p-4 pt-0">
-							<div class="flex flex-wrap gap-1.5">
-								{#each category.skills as skill (skill)}
-									<Badge variant="secondary" size="md">{skill}</Badge>
-								{/each}
-							</div>
-						</CardContent>
-					</Card>
-				{/each}
+					{#if showDetail}
+						<CaretUp class="h-4 w-4" />
+						Show Less
+					{:else}
+						<CaretDown class="h-4 w-4" />
+						Show All
+					{/if}
+				</Button>
 			</div>
-		{/if}
-	</div>
-</BlurFade>
+
+			<div class="relative mb-8 w-full flex-col">
+				<Marquee duration="25s">
+					{#each skills_data_top as skill (skill)}
+						<Badge variant="secondary" size="md" class="mx-1">{skill}</Badge>
+					{/each}
+				</Marquee>
+				<Marquee reverse duration="25s">
+					{#each skills_data_bottom as skill (skill)}
+						<Badge variant="secondary" size="md" class="mx-1">{skill}</Badge>
+					{/each}
+				</Marquee>
+			</div>
+
+			{#if showDetail}
+				<div
+					class="grid animate-fade-in-up grid-cols-1 gap-px border border-border bg-border md:grid-cols-2 lg:grid-cols-3"
+				>
+					{#each skills_data as category (category.name)}
+						<Card class="hover:bg-raised h-full rounded-none border-0 bg-background shadow-none">
+							<CardHeader class="p-4 pb-3">
+								<CardTitle
+									class="flex items-center justify-between gap-2 font-display text-sm font-bold tracking-tight"
+								>
+									<div class="flex items-center gap-2">
+										<category.icon size={20} weight="bold" class="text-foreground/80" />
+										{category.name}
+									</div>
+
+									<Badge variant="secondary" size="md">{category.skills.length}</Badge>
+								</CardTitle>
+							</CardHeader>
+							<CardContent class="p-4 pt-0">
+								<div class="flex flex-wrap gap-1.5">
+									{#each category.skills as skill (skill)}
+										<Badge variant="secondary" size="md">{skill}</Badge>
+									{/each}
+								</div>
+							</CardContent>
+						</Card>
+					{/each}
+				</div>
+			{/if}
+		</div>
+	</BlurFade>
+</section>

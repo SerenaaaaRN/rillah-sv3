@@ -6,7 +6,6 @@
 	import SidebarMain from '#lib/components/layout/landing-sidebar/sidebar-main.svelte';
 	import ScrollProgress from '#lib/components/layout/scroll-progress.svelte';
 	import FlickeringGrid from '#lib/components/shared/flickering-grid.svelte';
-	import ScrollToTop from '#lib/components/shared/scroll-to-top.svelte';
 	import { IsMobile } from '#lib/hooks/is-mobile.svelte.js';
 	import type { LayoutProps } from './$types';
 
@@ -55,5 +54,4 @@
 	</div>
 
 	<Footer />
-	<ScrollToTop />
 </div>

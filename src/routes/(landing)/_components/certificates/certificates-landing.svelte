@@ -38,9 +38,9 @@
 	}
 </script>
 
-{#if certifications.length > 0}
+<section id="credentials" class="mt-10 scroll-section">
 	<BlurFade delay={0.25} inView>
-		<section id="certifications" class="mt-10">
+		{#if certifications.length > 0}
 			<div class="mb-6 flex items-end justify-between gap-4">
 				<SectionHeading.Root>
 					<SectionHeading.Eyebrow>Credentials</SectionHeading.Eyebrow>
@@ -82,6 +82,6 @@
 					/>
 				{/if}
 			</Dialog.Root>
-		</section>
+		{/if}
 	</BlurFade>
-{/if}
+</section>

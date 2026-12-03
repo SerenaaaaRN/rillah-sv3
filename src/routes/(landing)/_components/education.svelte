@@ -44,24 +44,26 @@
 	</Card>
 {/snippet}
 
-<BlurFade delay={0.25} inView>
-	<div class="mt-10">
-		<SectionHeading.Root>
-			<SectionHeading.Eyebrow>Education</SectionHeading.Eyebrow>
-			<SectionHeading.Title>
-				Academic <SectionHeading.Accent>foundation</SectionHeading.Accent>
-			</SectionHeading.Title>
-			<SectionHeading.Description>
-				Where I built the fundamentals behind the work.
-			</SectionHeading.Description>
-		</SectionHeading.Root>
+<section id="education" class="scroll-section">
+	<BlurFade delay={0.25} inView>
+		<div class="mt-10">
+			<SectionHeading.Root>
+				<SectionHeading.Eyebrow>Education</SectionHeading.Eyebrow>
+				<SectionHeading.Title>
+					Academic <SectionHeading.Accent>foundation</SectionHeading.Accent>
+				</SectionHeading.Title>
+				<SectionHeading.Description>
+					Where I built the fundamentals behind the work.
+				</SectionHeading.Description>
+			</SectionHeading.Root>
 
-		{#if educations.length > 0}
-			<div class="mt-6 grid gap-3 md:grid-cols-2">
-				{#each educations as edu (edu.id)}
-					{@render educationItem(edu)}
-				{/each}
-			</div>
-		{/if}
-	</div>
-</BlurFade>
+			{#if educations.length > 0}
+				<div class="mt-6 grid gap-3 md:grid-cols-2">
+					{#each educations as edu (edu.id)}
+						{@render educationItem(edu)}
+					{/each}
+				</div>
+			{/if}
+		</div>
+	</BlurFade>
+</section>

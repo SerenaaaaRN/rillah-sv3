@@ -91,43 +91,45 @@
 	</div>
 {/snippet}
 
-<BlurFade delay={0.25} inView>
-	<div class="mt-10">
-		<SectionHeading.Root>
-			<SectionHeading.Eyebrow>Career</SectionHeading.Eyebrow>
-			<SectionHeading.Title>
-				Work <SectionHeading.Accent>Experience</SectionHeading.Accent>
-			</SectionHeading.Title>
-		</SectionHeading.Root>
+<section id="career" class="scroll-section">
+	<BlurFade delay={0.25} inView>
+		<div class="mt-10">
+			<SectionHeading.Root>
+				<SectionHeading.Eyebrow>Career</SectionHeading.Eyebrow>
+				<SectionHeading.Title>
+					Work <SectionHeading.Accent>Experience</SectionHeading.Accent>
+				</SectionHeading.Title>
+			</SectionHeading.Root>
 
-		{#if isMobile.current}
-			<Accordion.Root type="multiple" class="mt-6 flex w-full flex-col">
-				{#each groups as { name, items } (name)}
-					<div class="relative">
-						{#if items.length > 1}
-							<div class="absolute top-14 bottom-2 left-6 w-px bg-border"></div>
-						{/if}
+			{#if isMobile.current}
+				<Accordion.Root type="multiple" class="mt-6 flex w-full flex-col">
+					{#each groups as { name, items } (name)}
+						<div class="relative">
+							{#if items.length > 1}
+								<div class="absolute top-14 bottom-2 left-6 w-px bg-border"></div>
+							{/if}
 
-						{#each items as career, idx (career.id)}
-							{@render careerItemMobile(career, idx === 0)}
-						{/each}
-					</div>
-				{/each}
-			</Accordion.Root>
-		{:else}
-			<div class="mt-6">
-				{#each groups as { name, items } (name)}
-					<div class="relative">
-						{#if items.length > 1}
-							<div class="absolute top-14 bottom-2 left-6 w-px bg-border"></div>
-						{/if}
+							{#each items as career, idx (career.id)}
+								{@render careerItemMobile(career, idx === 0)}
+							{/each}
+						</div>
+					{/each}
+				</Accordion.Root>
+			{:else}
+				<div class="mt-6">
+					{#each groups as { name, items } (name)}
+						<div class="relative">
+							{#if items.length > 1}
+								<div class="absolute top-14 bottom-2 left-6 w-px bg-border"></div>
+							{/if}
 
-						{#each items as career, idx (career.id)}
-							{@render careerItemDesktop(career, idx === 0)}
-						{/each}
-					</div>
-				{/each}
-			</div>
-		{/if}
-	</div>
-</BlurFade>
+							{#each items as career, idx (career.id)}
+								{@render careerItemDesktop(career, idx === 0)}
+							{/each}
+						</div>
+					{/each}
+				</div>
+			{/if}
+		</div>
+	</BlurFade>
+</section>

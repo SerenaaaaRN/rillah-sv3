@@ -65,6 +65,8 @@
 		--border: 0 0% 90%;
 		--input: 0 0% 90%;
 		--ring: 0 0% 25%;
+		--brand: 216 100% 59%;
+		--brand-ink: 217 80% 43%;
 		--radius: 0rem;
 		--chart-1: 0 0% 25%;
 		--chart-2: 0 0% 45%;
@@ -101,6 +103,8 @@
 		--border: 0 0% 16%;
 		--input: 0 0% 16%;
 		--ring: 0 0% 70%;
+		--brand: 216 100% 59%;
+		--brand-ink: 216 100% 59%;
 		--chart-1: 0 0% 78%;
 		--chart-2: 0 0% 62%;
 		--chart-3: 0 0% 50%;
@@ -148,6 +152,8 @@
 	--color-border: hsl(var(--border));
 	--color-input: hsl(var(--input));
 	--color-ring: hsl(var(--ring));
+	--color-brand: hsl(var(--brand));
+	--color-brand-ink: hsl(var(--brand-ink));
 	--color-chart-1: hsl(var(--chart-1));
 	--color-chart-2: hsl(var(--chart-2));
 	--color-chart-3: hsl(var(--chart-3));
@@ -285,6 +291,10 @@
 	--animate-fade-in-up: fade-in-up 0.5s ease-out both;
 }
 
+@utility scroll-section {
+	@apply scroll-mt-20 pt-6;
+}
+
 @utility container {
 	margin-inline: auto;
 	padding-inline: 2rem;
@@ -343,4 +353,12 @@ html[data-magicui-theme-vt='active']::view-transition-new(root) {
 	::-webkit-scrollbar-corner {
 		background: transparent;
 	}
+}
+
+html[data-ruler='on'] {
+	scrollbar-width: none;
+}
+
+html[data-ruler='on']::-webkit-scrollbar {
+	display: none;
 }

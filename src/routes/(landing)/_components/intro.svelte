@@ -17,7 +17,7 @@
 	];
 </script>
 
-<section class="flex flex-col-reverse gap-8">
+<section id="intro" class="flex scroll-section flex-col-reverse gap-8">
 	<BlurFade delay={0.1} inView>
 		<div class="space-y-5 text-left">
 			<div class="animate-fade-in-up" style="animation-delay: 0ms">
@@ -28,9 +28,7 @@
 				<h1
 					class="font-display text-3xl leading-[1.05] font-bold tracking-tight text-balance sm:text-4xl md:text-5xl"
 				>
-					Hi, I'm Rillah<em class="font-serif text-3xl text-primary italic sm:text-4xl md:text-5xl"
-						>.</em
-					>
+					Hi, I'm Rillah
 				</h1>
 			</div>
 
