@@ -18,16 +18,11 @@
 	} from '#lib/ruler/ruler-shared.js';
 	import { rulerLayout, rulerLook, rulerMotion } from '#lib/ruler/ruler-tunables.js';
 
-	const isMobile = new IsMobile(1024);
+	const isMobile = new IsMobile(768);
 	const reducedMotion = new ReducedMotion();
 	const smoothScroll = $derived(!reducedMotion.current);
-	let finePointerHover = $state(false);
-	let mobileUa = $state(false);
 
-	const mode = $derived.by((): RulerMode | null => {
-		if (mobileUa || isMobile.current || !finePointerHover) return null;
-		return reducedMotion.current ? 'static' : 'full';
-	});
+	const mode = $derived.by((): RulerMode | null => (isMobile.current ? null : 'full'));
 
 	let geom = $state({ docH: 0, vh: 0, vw: 0 });
 	let sections = $state<MeasuredSection[]>([]);
@@ -298,14 +293,6 @@
 	};
 
 	onMount(() => {
-		mobileUa = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
-		const fineMq = window.matchMedia('(pointer: fine) and (hover: hover)');
-		const applyFinePointer = () => {
-			finePointerHover = fineMq.matches;
-		};
-		applyFinePointer();
-		fineMq.addEventListener('change', applyFinePointer);
-
 		const ro = new ResizeObserver(measure);
 		ro.observe(document.body);
 		window.addEventListener('resize', measure);
@@ -314,7 +301,6 @@
 		const unsubscribe = subscribeFrame(tick);
 
 		return () => {
-			fineMq.removeEventListener('change', applyFinePointer);
 			ro.disconnect();
 			window.removeEventListener('resize', measure);
 			unsubscribe();
