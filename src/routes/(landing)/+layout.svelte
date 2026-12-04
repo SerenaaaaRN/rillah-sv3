@@ -29,7 +29,7 @@
 		color="#6B7280"
 		maxOpacity={0.5}
 		flickerChance={0.1}
-		height={800}
+		height={160}
 		width={2000}
 	/>
 </div>
@@ -48,7 +48,7 @@
 			<SidebarMain {menu} />
 		{/if}
 
-		<main class="mb-16 w-full min-w-0 overflow-x-clip pt-4">
+		<main id="main" class="mb-16 w-full min-w-0 overflow-x-clip pt-4">
 			{@render children?.()}
 		</main>
 	</div>

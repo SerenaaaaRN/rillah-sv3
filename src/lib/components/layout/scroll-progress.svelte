@@ -331,7 +331,7 @@
 
 		const lenis = new Lenis({
 			autoRaf: false,
-			lerp: 0.12,
+			lerp: 0.08,
 			anchors: true,
 			smoothWheel: true
 		});

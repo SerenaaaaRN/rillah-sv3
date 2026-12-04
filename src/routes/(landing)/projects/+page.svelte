@@ -83,8 +83,8 @@
 		/>
 
 		<div class="grid grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
-			{#each filteredProjects as project (project.id)}
-				<ProjectCard {project} />
+			{#each filteredProjects as project, i (project.id)}
+				<ProjectCard {project} index={i} />
 			{/each}
 		</div>
 		{#if projects.length === 0}

@@ -6,7 +6,8 @@
 	import * as Card from '#lib/components/ui/card/index.js';
 	import type { ProjectCard } from '#lib/schema/projects.js';
 
-	let { project }: { project: ProjectCard } = $props();
+	let { project, index = 0 }: { project: ProjectCard; index?: number } = $props();
+	const isLead = $derived(index === 0);
 
 	const video = $derived(project.video);
 	const isValidUrl = (url: string) => url !== '' && (url.startsWith('/') || url.startsWith('http'));
@@ -44,8 +45,9 @@
 				<img
 					src={thumbnail}
 					alt={project.title}
-					loading="lazy"
+					loading={isLead ? 'eager' : 'lazy'}
 					decoding="async"
+					fetchpriority={isLead ? 'high' : 'auto'}
 					class="h-full w-full object-cover"
 				/>
 			{/if}

@@ -93,16 +93,26 @@ export function measureLabels(labels: string[]): Record<string, WordMetrics> {
 		'position:absolute;left:-9999px;top:0;visibility:hidden;white-space:pre;font-size:100px;line-height:1;';
 	document.body.appendChild(probe);
 
-	const out: Record<string, WordMetrics> = {};
-	for (const label of labels) {
-		probe.textContent = '';
-		const spans = label.split('').map((ch) => {
+	// Write phase: build every label's spans before any layout read.
+	// Do NOT clear the probe between labels: detaching earlier spans would make
+	// their getBoundingClientRect() return 0 in the read phase below.
+	const spansByLabel = labels.map((label) => {
+		return label.split('').map((ch) => {
 			const span = document.createElement('span');
 			span.textContent = ch;
 			probe.appendChild(span);
 			return span;
 		});
-		const adv = spans.map((sp) => sp.getBoundingClientRect().width / 100);
+	});
+
+	// Read phase: one pass of measurements after all DOM writes are done.
+	const advByLabel = spansByLabel.map((spans) =>
+		spans.map((sp) => sp.getBoundingClientRect().width / 100)
+	);
+
+	const out: Record<string, WordMetrics> = {};
+	labels.forEach((label, i) => {
+		const adv = advByLabel[i];
 		const cum: number[] = [];
 		let total = 0;
 		for (const a of adv) {
@@ -110,7 +120,7 @@ export function measureLabels(labels: string[]): Record<string, WordMetrics> {
 			total += a;
 		}
 		out[label] = { adv, cum, total };
-	}
+	});
 	probe.remove();
 	return out;
 }

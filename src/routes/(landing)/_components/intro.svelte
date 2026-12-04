@@ -74,6 +74,7 @@
 								size="icon"
 								target="_blank"
 								rel="noopener noreferrer"
+								aria-label={social.title}
 							>
 								<social.icon class="size-4" />
 							</Button>

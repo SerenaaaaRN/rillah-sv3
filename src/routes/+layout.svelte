@@ -1,4 +1,5 @@
 <script lang="ts">
+	import 'lenis/dist/lenis.css';
 	import './layout.css';
 	import type { AuthChangeEvent, Session } from '@supabase/supabase-js';
 	import { invalidate } from '$app/navigation';

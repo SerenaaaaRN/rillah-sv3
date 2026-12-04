@@ -50,6 +50,7 @@
 		cols: number;
 		rows: number;
 		squares: Float32Array;
+		dirty: Uint8Array;
 		dpr: number;
 	}
 
@@ -65,16 +66,18 @@
 		const cols = Math.floor(w / step);
 		const rows = Math.floor(h / step);
 		const squares = new Float32Array(cols * rows);
+		const dirty = new Uint8Array(cols * rows);
 
 		for (let i = 0; i < squares.length; i++) {
 			squares[i] = Math.random() * opacityLimit;
 		}
 
-		return { cols, rows, squares, dpr };
+		return { cols, rows, squares, dirty, dpr };
 	};
 
 	const updateGridSquares = (
 		squares: Float32Array,
+		dirty: Uint8Array,
 		deltaTime: number,
 		chance: number,
 		opacityLimit: number
@@ -83,6 +86,7 @@
 		for (let i = 0; i < squares.length; i++) {
 			if (Math.random() < threshold) {
 				squares[i] = Math.random() * opacityLimit;
+				dirty[i] = 1;
 			}
 		}
 	};
@@ -111,6 +115,37 @@
 		}
 	};
 
+	// Repaint only the cells whose opacity changed since the last frame.
+	// gap > 0 means cells never overlap, so clearing the whole step×step cell is safe.
+	const paintDirty = (
+		ctx: CanvasRenderingContext2D,
+		grid: GridState,
+		sqSize: number,
+		gap: number,
+		rgbPrefix: string
+	) => {
+		const step = (sqSize + gap) * grid.dpr;
+		const size = sqSize * grid.dpr;
+		const dirty = grid.dirty;
+
+		for (let i = 0; i < grid.squares.length; i++) {
+			if (!dirty[i]) continue;
+			dirty[i] = 0;
+
+			// Column-major layout matches renderGrid's i * grid.rows + j indexing.
+			const x = Math.floor(i / grid.rows) * step;
+			const y = (i % grid.rows) * step;
+
+			ctx.clearRect(x, y, step, step);
+
+			const opacity = grid.squares[i];
+			if (opacity < 0.01) continue;
+
+			ctx.fillStyle = `${rgbPrefix}${opacity})`;
+			ctx.fillRect(x, y, size, size);
+		}
+	};
+
 	$effect(() => {
 		const canvas = canvasRef;
 		const container = containerRef;
@@ -134,6 +169,8 @@
 		let animationFrameId = 0;
 		let isVisible = true;
 		let lastTime = 0;
+		let lastW = 0;
+		let lastH = 0;
 		let grid: GridState | null = null;
 
 		const draw = () => {
@@ -145,6 +182,11 @@
 			const w = explicitWidth ?? container.clientWidth;
 			const h = explicitHeight ?? container.clientHeight;
 			if (w <= 0 || h <= 0) return;
+			// ResizeObserver fires once on observe; skip when nothing changed so the grid
+			// is not re-randomized (and its dirty flags preserved) on a no-op resize.
+			if (grid && w === lastW && h === lastH) return;
+			lastW = w;
+			lastH = h;
 
 			grid = setupGrid(w, h, currentSquareSize, currentGridGap, currentMaxOpacity);
 			canvas.width = w * grid.dpr;
@@ -163,8 +205,14 @@
 			lastTime = time;
 
 			if (grid) {
-				updateGridSquares(grid.squares, deltaTime, currentFlickerChance, currentMaxOpacity);
-				draw();
+				updateGridSquares(
+					grid.squares,
+					grid.dirty,
+					deltaTime,
+					currentFlickerChance,
+					currentMaxOpacity
+				);
+				paintDirty(ctx, grid, currentSquareSize, currentGridGap, rgbPrefix);
 			}
 
 			animationFrameId = requestAnimationFrame(loop);
