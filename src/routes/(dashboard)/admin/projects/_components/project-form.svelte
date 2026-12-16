@@ -238,7 +238,7 @@
 		</aside>
 
 		<div class="flex items-center justify-between gap-4 lg:col-span-3">
-			{#if error}<p class="text-sm text-destructive">{error}</p>{:else}<span></span>{/if}
+			{#if error}<p class="text-sm text-danger">{error}</p>{:else}<span></span>{/if}
 			<div class="flex gap-2">
 				<Button type="button" variant="outline" href="/admin/projects" class="rounded-none"
 					>Cancel</Button

@@ -67,13 +67,12 @@ Root config: `vite.config.ts` is canonical (tailwind + sveltekit, adapter-cloudf
 include `/*` exclude `<all>`, `platformProxy.persist`, runes forced outside `node_modules`) — do not remove. `wrangler.jsonc`
 holds the Workers entry and assets (`compatibility_flags: nodejs_als`, `vars: {}`); secrets go through
 `npx wrangler secret put`, never `vars`. Import order and formatting come from `prettier.config.js` and `eslint.config.js`;
-shadcn aliases and style come from `components.json`.
 
 ## 4. Module map (`src/lib`)
 
 | Module              | Contents                                                                                                                                                                                                                                        |
 | ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `components/ui`     | shadcn-svelte primitives (accordion, badge, button, card, dialog, field, select, sheet, sidebar, table, tabs, …). NEVER rebuild or duplicate one.                                                                                               |
+| `components/ui`     | Locally styled Bits UI primitives (accordion, badge, button, card, dialog, field, select, sheet, sidebar, table, tabs, …). NEVER rebuild or duplicate one.                                                                                      |
 | `components/shared` | `seo-head`, `section-heading/*`, `stat-card`, `blur-fade`, `flickering-grid`, `eyebrow`, `mac-window`, `filter-toolbar`, `file-upload`, `delete-confirm`, `animated-theme-toggler`. (`scroll-to-top.svelte` exists but is not rendered.)        |
 | `components/layout` | `app-sidebar/*` (dashboard nav), `landing-sidebar/*` (public nav), `dock-mobile`, `dynamic-breadcrumb`, `footer`, `scroll-progress`, `heading-flow`.                                                                                            |
 | `supabase`          | `ssr.ts` (`createSupabaseServerClient`, `createSupabaseLayoutServerClient`), `client.ts` (`getBrowserClient`/`createSupabaseBrowserClient`, `uploadPublicFile`, `buildStoragePath`), `static.ts` (`createStaticClient`), `types.ts`.            |
@@ -161,7 +160,7 @@ Rules:
 - Arrays are `text[]`, but forms submit CSV or JSON strings: `parseJsonOrCsv()` via zod `.transform()` on write,
   `asStringArray()` on read. NEVER store the raw CSV.
 - `display_order` blank or missing MUST preprocess to `UNSORTED_ORDER` (99), never `0`. `z.coerce.number().int().min(0)`.
-- `category` is a SINGLE string, `z.enum(PROJECT_CATEGORIES)`: Full Stack App, Data Science, AI, Education. Edited with shadcn
+- `category` is a SINGLE string, `z.enum(PROJECT_CATEGORIES)`: Full Stack App, Data Science, AI, Education. Edited with the local Bits UI-based
   `Select type="single"`, rendered as one `secondary` badge, filtered with a single select. It was migrated from `text[]`
   (legacy multi-value rows kept their first element) — never write an array or CSV here.
 - Schemas `ProjectSchema`, `CertificateSchema`, `GuestbookSchema`; mappers `mapRowToProject`/`mapRowToCertificate`, `mapInputToRow`,
@@ -179,7 +178,11 @@ Rules:
   `on:click`, `$$props`, or stores for local UI state. `$app/state` for `page`, `$app/forms`, `$app/navigation`.
 - Data comes from `load`. No tanstack-query, no client-side Supabase fetch for SSR data. Public detail routes keep their
   `cache-control: public, max-age=30, s-maxage=300`.
-- Surfaces are shadcn `Card`; never add a custom `Surface`/`Chip` wrapper. Tags are `Badge` — `secondary` or `outline`,
+- UI primitives are Bits UI only, wrapped locally in `src/lib/components/ui`. Official LLM-friendly docs:
+  `https://bits-ui.com/docs/llms.txt` (full), plus `/docs/getting-started`, `/docs/styling`, `/docs/child-snippet`,
+  `/docs/ref`, `/docs/agents/*`. Style with `class`/`style` and Bits UI native `data-*` attributes; use the `child` snippet
+  for scoped styles/transitions and `ref` for DOM access. `data-part="…"` is our neutral component-part hook — never
+- Surfaces are the local `Card`; never add a custom `Surface`/`Chip` wrapper. Tags are `Badge` — `secondary` or `outline`,
   `size="md"` (h-6) on the landing, `size="sm"` (h-5) in tables and toolbars.
 - Icons are `phosphor-svelte` only. Colors come from tokens (`bg-background`, `text-foreground`, `border-border`, `brand`, `brand-ink`, …); NEVER
   hardcode a color. Radius is `0` everywhere — NEVER add `rounded-*`. `@utility scroll-section` (`scroll-mt-20 pt-6`); `html[data-ruler='on']`.
@@ -248,7 +251,7 @@ tabs, single quotes, no trailing commas, 100 columns, with import sorting (`@ian
   folder, max 50 MB, never inlined as base64.
 - Fonts: self-hosted `woff2` with `display: swap`; no Google Fonts links; match existing `@font-face` ranges (Inter `100 900`, Bricolage `200 800`, Instrument Serif `400`, JetBrains Mono `100 800`); no new `@font-face`.
 - Bundle: private site, no package publishing (`private: true`). Route code imports through the `#lib/*` alias from
-  `package.json`, never a `node_modules` path. `#lib` alias; shadcn `components.json`. `.env` not committed; secrets `wrangler secret put`.
+  `package.json`, never a `node_modules` path. `#lib` alias. `.env` not committed; secrets `wrangler secret put`.
 - Latency target: keep public `load` under ~500 ms P50 (explicit selects, no joins). New queries need `.limit()` and, if they
   filter or sort on it, a `display_order` index.
 

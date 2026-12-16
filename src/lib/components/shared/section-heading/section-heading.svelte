@@ -44,7 +44,7 @@
 
 <div
 	bind:this={ref}
-	data-slot="section-heading"
+	data-part="section-heading"
 	class={cn(sectionHeadingVariants({ align }), className)}
 	{...restProps}
 >

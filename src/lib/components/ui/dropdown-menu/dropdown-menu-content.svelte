@@ -19,7 +19,7 @@
 <DropdownMenuPortal {...portalProps}>
 	<DropdownMenuPrimitive.Content
 		bind:ref
-		data-slot="dropdown-menu-content"
+		data-part="dropdown-menu-content"
 		{sideOffset}
 		{align}
 		class={cn(

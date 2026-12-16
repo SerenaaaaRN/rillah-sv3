@@ -22,7 +22,7 @@
 				'group-focus-within/menu-item:opacity-100 group-hover/menu-item:opacity-100 peer-data-active/menu-button:text-sidebar-accent-foreground aria-expanded:opacity-100 md:opacity-0',
 			className
 		),
-		'data-slot': 'sidebar-menu-action',
+		'data-part': 'sidebar-menu-action',
 		'data-sidebar': 'menu-action',
 		...restProps
 	});

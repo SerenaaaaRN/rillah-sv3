@@ -12,7 +12,7 @@
 
 <span
 	bind:this={ref}
-	data-slot="breadcrumb-page"
+	data-part="breadcrumb-page"
 	role="link"
 	aria-disabled="true"
 	aria-current="page"

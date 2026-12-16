@@ -25,14 +25,14 @@
 	}
 </script>
 
-<nav data-slot="sidebar-menu">
+<nav data-part="sidebar-menu">
 	<ul class="flex flex-col items-start space-y-1">
 		{#each menu as group, gi (group.groupLabel || gi)}
 			<li class={cn('w-full', group.groupLabel && 'pt-5')}>
 				{#if group.groupLabel}
 					<Separator class="mb-2 opacity-50" />
 					<p
-						data-slot="sidebar-group-label"
+						data-part="sidebar-group-label"
 						class="max-w-62 truncate px-4 pb-2 font-mono text-[11px] font-medium tracking-[0.15em] text-muted-foreground uppercase"
 					>
 						{group.groupLabel}

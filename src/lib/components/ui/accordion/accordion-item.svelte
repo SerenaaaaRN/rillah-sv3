@@ -11,7 +11,7 @@
 
 <AccordionPrimitive.Item
 	bind:ref
-	data-slot="accordion-item"
+	data-part="accordion-item"
 	class={cn('not-last:border-b', className)}
 	{...restProps}
 />

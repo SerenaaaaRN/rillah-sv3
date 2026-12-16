@@ -57,7 +57,7 @@
 
 	const buttonProps = $derived({
 		class: cn(sidebarMenuButtonVariants({ variant, size }), className),
-		'data-slot': 'sidebar-menu-button',
+		'data-part': 'sidebar-menu-button',
 		'data-sidebar': 'menu-button',
 		'data-size': size,
 		'data-active': isActive,

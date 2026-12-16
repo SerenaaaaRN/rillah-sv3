@@ -12,7 +12,7 @@
 
 <div
 	bind:this={ref}
-	data-slot="field-content"
+	data-part="field-content"
 	class={cn('group/field-content flex flex-1 flex-col gap-1 leading-snug', className)}
 	{...restProps}
 >

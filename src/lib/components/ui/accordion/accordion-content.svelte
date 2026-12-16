@@ -12,7 +12,7 @@
 
 <AccordionPrimitive.Content
 	bind:ref
-	data-slot="accordion-content"
+	data-part="accordion-content"
 	class="overflow-hidden text-sm data-open:animate-accordion-down data-closed:animate-accordion-up"
 	{...restProps}
 >

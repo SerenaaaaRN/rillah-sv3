@@ -10,7 +10,7 @@
 </script>
 
 <aside
-	data-slot="sidebar-main"
+	data-part="sidebar-main"
 	class="sticky top-16 hidden max-h-[calc(100vh-4rem)] flex-col overflow-y-auto px-3 pt-4 pb-6 md:flex md:w-52 lg:w-64"
 >
 	<ProfileHeader {avatar} {name} handle="@duhairillah" />

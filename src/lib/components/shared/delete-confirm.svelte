@@ -32,7 +32,7 @@
 				{...props}
 				variant="ghost"
 				size="icon"
-				class="size-8 rounded-none text-destructive hover:text-destructive"
+				class="size-8 rounded-none text-danger hover:text-danger"
 				title="Delete"
 			>
 				<Trash class="size-4" />
@@ -48,9 +48,7 @@
 		</AlertDialog.Header>
 		<AlertDialog.Footer>
 			<AlertDialog.Cancel class="rounded-none">Cancel</AlertDialog.Cancel>
-			<AlertDialog.Action
-				class="rounded-none bg-destructive text-destructive-foreground hover:bg-destructive/90"
-			>
+			<AlertDialog.Action class="rounded-none bg-danger text-danger-foreground hover:bg-danger/90">
 				{#snippet child({ props })}
 					<form method="POST" action="?/delete" use:enhance={deleteEnhance}>
 						<input type="hidden" name="id" value={id} />

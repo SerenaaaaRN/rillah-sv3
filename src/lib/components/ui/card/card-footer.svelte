@@ -12,7 +12,7 @@
 
 <div
 	bind:this={ref}
-	data-slot="card-footer"
+	data-part="card-footer"
 	class={cn(
 		'flex items-center rounded-b-xl px-(--card-spacing) [.border-t]:pt-(--card-spacing)',
 		className

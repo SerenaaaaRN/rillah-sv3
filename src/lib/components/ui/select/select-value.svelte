@@ -4,4 +4,4 @@
 	let { ref = $bindable(null), ...restProps }: SelectPrimitive.ValueProps = $props();
 </script>
 
-<SelectPrimitive.Value bind:ref data-slot="select-value" {...restProps} />
+<SelectPrimitive.Value bind:ref data-part="select-value" {...restProps} />

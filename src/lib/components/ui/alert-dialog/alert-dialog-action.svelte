@@ -21,7 +21,7 @@
 
 <AlertDialogPrimitive.Action
 	bind:ref
-	data-slot="alert-dialog-action"
+	data-part="alert-dialog-action"
 	class={cn(buttonVariants({ variant, size }), '', className)}
 	{...restProps}
 />

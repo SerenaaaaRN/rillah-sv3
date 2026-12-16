@@ -5,14 +5,14 @@
 	let {
 		ref = $bindable(null),
 		class: className,
-		'data-slot': dataSlot = 'separator',
+		'data-part': dataPart = 'separator',
 		...restProps
 	}: SeparatorPrimitive.RootProps = $props();
 </script>
 
 <SeparatorPrimitive.Root
 	bind:ref
-	data-slot={dataSlot}
+	data-part={dataPart}
 	class={cn(
 		'shrink-0 bg-border data-horizontal:h-px data-horizontal:w-full data-vertical:w-px data-vertical:self-stretch',
 		className

@@ -15,7 +15,7 @@
 
 <div
 	bind:this={ref}
-	data-slot="carousel-item"
+	data-part="carousel-item"
 	role="group"
 	aria-roledescription="slide"
 	class={cn(

@@ -24,7 +24,7 @@
 	let { cert, index, total, onPrev, onNext }: Props = $props();
 </script>
 
-<Dialog.Content class="sm:max-w-5xl">
+<Dialog.Content data-certificate-id={cert.id} class="sm:max-w-5xl">
 	<Dialog.Header>
 		<Dialog.Title>{cert.title}</Dialog.Title>
 		<Dialog.Description>

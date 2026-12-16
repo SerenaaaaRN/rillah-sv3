@@ -15,7 +15,7 @@
 	];
 </script>
 
-<footer data-slot="footer" class="w-full pt-10 pb-10">
+<footer data-part="footer" class="w-full pt-10 pb-10">
 	<Separator class="mb-10" />
 	<div class="flex flex-col gap-10 md:flex-row md:justify-between">
 		<div class="max-w-xs">

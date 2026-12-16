@@ -16,7 +16,7 @@
 </script>
 
 <div
-	data-slot="profile-header"
+	data-part="profile-header"
 	class={cn(!compact && 'mb-3 px-1', compact && 'mb-4 flex items-center gap-4')}
 >
 	<img

@@ -13,7 +13,7 @@
 <AccordionPrimitive.Root
 	bind:ref
 	bind:value={value as never}
-	data-slot="accordion"
+	data-part="accordion"
 	class={cn('flex w-full flex-col', className)}
 	{...restProps}
 />

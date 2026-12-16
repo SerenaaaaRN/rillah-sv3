@@ -19,7 +19,7 @@
 
 <p
 	bind:this={ref}
-	data-slot="section-heading-description"
+	data-part="section-heading-description"
 	class={cn(
 		'max-w-xl text-xs leading-relaxed text-muted-foreground sm:text-sm',
 		align === 'center' && 'mx-auto',

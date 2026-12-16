@@ -1,6 +1,52 @@
 @import 'tailwindcss';
 @import 'tw-animate-css';
-@import 'shadcn-svelte/tailwind.css';
+/* Bits UI state variants used by the local primitive wrappers */
+@custom-variant data-open {
+	&:where([data-state='open']),
+	&:where([data-open]:not([data-open='false'])) {
+		@slot;
+	}
+}
+
+@custom-variant data-closed {
+	&:where([data-state='closed']),
+	&:where([data-closed]:not([data-closed='false'])) {
+		@slot;
+	}
+}
+
+@custom-variant data-checked {
+	&:where([data-state='checked']),
+	&:where([data-checked]:not([data-checked='false'])) {
+		@slot;
+	}
+}
+
+@custom-variant data-disabled {
+	&:where([data-disabled='true']),
+	&:where([data-disabled]:not([data-disabled='false'])) {
+		@slot;
+	}
+}
+
+@custom-variant data-active {
+	&:where([data-state='active']),
+	&:where([data-active]:not([data-active='false'])) {
+		@slot;
+	}
+}
+
+@custom-variant data-horizontal {
+	&:where([data-orientation='horizontal']) {
+		@slot;
+	}
+}
+
+@custom-variant data-vertical {
+	&:where([data-orientation='vertical']) {
+		@slot;
+	}
+}
 
 @font-face {
 	font-family: 'Inter';
@@ -60,8 +106,8 @@
 		--muted-foreground: 0 0% 40%;
 		--accent: 0 0% 94%;
 		--accent-foreground: 0 0% 10%;
-		--destructive: 0 72% 45%;
-		--destructive-foreground: 0 0% 100%;
+		--danger: 0 72% 45%;
+		--danger-foreground: 0 0% 100%;
 		--border: 0 0% 90%;
 		--input: 0 0% 90%;
 		--ring: 0 0% 25%;
@@ -98,8 +144,8 @@
 		--muted-foreground: 0 0% 62%;
 		--accent: 0 0% 16%;
 		--accent-foreground: 0 0% 96%;
-		--destructive: 0 62% 45%;
-		--destructive-foreground: 0 0% 100%;
+		--danger: 0 62% 45%;
+		--danger-foreground: 0 0% 100%;
 		--border: 0 0% 16%;
 		--input: 0 0% 16%;
 		--ring: 0 0% 70%;
@@ -147,8 +193,8 @@
 	--color-muted-foreground: hsl(var(--muted-foreground));
 	--color-accent: hsl(var(--accent));
 	--color-accent-foreground: hsl(var(--accent-foreground));
-	--color-destructive: hsl(var(--destructive));
-	--color-destructive-foreground: hsl(var(--destructive-foreground));
+	--color-danger: hsl(var(--danger));
+	--color-danger-foreground: hsl(var(--danger-foreground));
 	--color-border: hsl(var(--border));
 	--color-input: hsl(var(--input));
 	--color-ring: hsl(var(--ring));

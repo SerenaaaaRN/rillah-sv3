@@ -12,7 +12,7 @@
 
 <nav
 	bind:this={ref}
-	data-slot="breadcrumb"
+	data-part="breadcrumb"
 	aria-label="breadcrumb"
 	class={cn(className)}
 	{...restProps}

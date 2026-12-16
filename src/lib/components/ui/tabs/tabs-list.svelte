@@ -33,7 +33,7 @@
 
 <TabsPrimitive.List
 	bind:ref
-	data-slot="tabs-list"
+	data-part="tabs-list"
 	data-variant={variant}
 	class={cn(tabsListVariants({ variant }), className)}
 	{...restProps}

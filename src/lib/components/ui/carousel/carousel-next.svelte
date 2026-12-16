@@ -17,7 +17,7 @@
 </script>
 
 <Button
-	data-slot="carousel-next"
+	data-part="carousel-next"
 	{variant}
 	{size}
 	aria-disabled={!emblaCtx.canScrollNext}

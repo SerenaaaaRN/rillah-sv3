@@ -20,7 +20,7 @@
 <Button
 	bind:ref
 	data-sidebar="trigger"
-	data-slot="sidebar-trigger"
+	data-part="sidebar-trigger"
 	variant="ghost"
 	size="icon-sm"
 	class={cn(className)}

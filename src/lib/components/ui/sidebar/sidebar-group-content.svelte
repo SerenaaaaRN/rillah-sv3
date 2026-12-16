@@ -12,7 +12,7 @@
 
 <div
 	bind:this={ref}
-	data-slot="sidebar-group-content"
+	data-part="sidebar-group-content"
 	data-sidebar="group-content"
 	class={cn('w-full text-sm', className)}
 	{...restProps}

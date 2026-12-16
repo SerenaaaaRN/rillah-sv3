@@ -13,7 +13,7 @@
 <TabsPrimitive.Root
 	bind:ref
 	bind:value
-	data-slot="tabs"
+	data-part="tabs"
 	class={cn('group/tabs flex gap-2 data-horizontal:flex-col', className)}
 	{...restProps}
 />

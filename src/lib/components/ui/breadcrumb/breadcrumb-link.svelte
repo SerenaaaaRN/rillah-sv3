@@ -15,7 +15,7 @@
 	} = $props();
 
 	const attrs = $derived({
-		'data-slot': 'breadcrumb-link',
+		'data-part': 'breadcrumb-link',
 		class: cn('hover:text-foreground transition-colors', className),
 		href,
 		...restProps

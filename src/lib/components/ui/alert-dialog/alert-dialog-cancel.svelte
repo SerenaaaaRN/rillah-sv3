@@ -21,7 +21,7 @@
 
 <AlertDialogPrimitive.Cancel
 	bind:ref
-	data-slot="alert-dialog-cancel"
+	data-part="alert-dialog-cancel"
 	class={cn(buttonVariants({ variant, size }), '', className)}
 	{...restProps}
 />

@@ -15,7 +15,7 @@
 
 <span
 	bind:this={ref}
-	data-slot="section-heading-accent"
+	data-part="section-heading-accent"
 	class={cn('font-serif font-normal tracking-normal text-primary italic', className)}
 	{...restProps}
 >

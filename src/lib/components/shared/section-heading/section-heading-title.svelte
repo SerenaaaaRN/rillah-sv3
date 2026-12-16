@@ -38,7 +38,7 @@
 <svelte:element
 	this={as}
 	bind:this={ref}
-	data-slot="section-heading-title"
+	data-part="section-heading-title"
 	class={cn(sectionTitleVariants({ as }), className)}
 	{...restProps}
 >

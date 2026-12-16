@@ -15,7 +15,7 @@
 
 <DropdownMenuPrimitive.GroupHeading
 	bind:ref
-	data-slot="dropdown-menu-group-heading"
+	data-part="dropdown-menu-group-heading"
 	data-inset={inset}
 	class={cn('px-2 py-1.5 text-xs font-medium text-muted-foreground data-inset:pl-8', className)}
 	{...restProps}

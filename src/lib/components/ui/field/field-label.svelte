@@ -13,10 +13,10 @@
 
 <Label
 	bind:ref
-	data-slot="field-label"
+	data-part="field-label"
 	class={cn(
-		'group/field-label peer/field-label flex w-fit gap-2 leading-snug group-data-[disabled=true]/field:opacity-50 has-data-checked:border-primary/30 has-data-checked:bg-primary/5 has-[>[data-slot=field]]:rounded-md has-[>[data-slot=field]]:border has-[>[data-slot=field]]:not-has-[:disabled,[data-disabled]]:hover:bg-muted/50 has-[>[data-slot=field]]:has-[:focus-visible]:border-ring has-[>[data-slot=field]]:has-[:focus-visible]:ring-3 has-[>[data-slot=field]]:has-[:focus-visible]:ring-ring/50 *:data-[slot=field]:p-3 dark:has-data-checked:border-primary/20 dark:has-data-checked:bg-primary/10',
-		'has-[>[data-slot=field]]:w-full has-[>[data-slot=field]]:flex-col',
+		'group/field-label peer/field-label flex w-fit gap-2 leading-snug group-data-[disabled=true]/field:opacity-50 has-data-checked:border-primary/30 has-data-checked:bg-primary/5 has-[>[data-part=field]]:rounded-md has-[>[data-part=field]]:border has-[>[data-part=field]]:not-has-[:disabled,[data-disabled]]:hover:bg-muted/50 has-[>[data-part=field]]:has-[:focus-visible]:border-ring has-[>[data-part=field]]:has-[:focus-visible]:ring-3 has-[>[data-part=field]]:has-[:focus-visible]:ring-ring/50 *:data-[part=field]:p-3 dark:has-data-checked:border-primary/20 dark:has-data-checked:bg-primary/10',
+		'has-[>[data-part=field]]:w-full has-[>[data-part=field]]:flex-col',
 		className
 	)}
 	{...restProps}

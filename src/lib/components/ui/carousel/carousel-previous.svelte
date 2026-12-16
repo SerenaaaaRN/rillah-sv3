@@ -17,7 +17,7 @@
 </script>
 
 <Button
-	data-slot="carousel-previous"
+	data-part="carousel-previous"
 	{variant}
 	{size}
 	aria-disabled={!emblaCtx.canScrollPrev}

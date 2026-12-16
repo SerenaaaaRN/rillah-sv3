@@ -1,4 +1,4 @@
-import { fail, redirect } from '@sveltejs/kit';
+import { redirect } from '@sveltejs/kit';
 import { CertificateSchema, mapInputToRow } from '#lib/schema/certificate.js';
 import { dbFail, parseForm, validationFail } from '#lib/server/actions.js';
 import { CERTIFICATES_TABLE } from '#lib/supabase/types.js';

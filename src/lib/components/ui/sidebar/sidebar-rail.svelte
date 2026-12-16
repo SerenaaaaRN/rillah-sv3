@@ -16,7 +16,7 @@
 <button
 	bind:this={ref}
 	data-sidebar="rail"
-	data-slot="sidebar-rail"
+	data-part="sidebar-rail"
 	aria-label="Toggle Sidebar"
 	tabindex={-1}
 	onclick={sidebar.toggle}

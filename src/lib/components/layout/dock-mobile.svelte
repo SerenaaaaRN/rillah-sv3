@@ -47,7 +47,7 @@
 			<div class="relative mx-auto">
 				<!-- Dock Items (Menggunakan menu yang sudah difilter public) -->
 				<div
-					data-slot="dock-mobile"
+					data-part="dock-mobile"
 					class="pointer-events-auto relative z-50 flex items-center gap-1 border bg-background px-1 py-1 shadow-[0_0_0_1px_rgba(0,0,0,.03),0_2px_4px_rgba(0,0,0,.05),0_12px_24px_rgba(0,0,0,.05)] dark:border-white/10 dark:shadow-[0_-20px_80px_-20px_#ffffff1f_inset]"
 				>
 					{#each menu[0].menus as item (item.label)}

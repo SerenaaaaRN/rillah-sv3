@@ -41,7 +41,7 @@ Single-package SvelteKit app.
 - **Cloudflare Workers** — `adapter-cloudflare` + `wrangler`
 - **Supabase** — Postgres + Auth (`signInWithPassword`) + Storage (`project-images`, `certificate-images`) via `supabase-js` + `@supabase/ssr`
 - - **Tailwind CSS v4** — brutalist theme
-- **Bits UI + shadcn-svelte** — primitive ui, vega style, phosphor icons, brutalist theme
+- **Bits UI** — headless primitives (`Button.Root`, `Dialog`, `Select`, …) styled locally with Tailwind v4, phosphor icons, brutalist theme
 - **Zod 4** — validation for every form (`FormData` never trusted raw)
 
 ---

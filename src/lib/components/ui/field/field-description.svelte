@@ -12,7 +12,7 @@
 
 <p
 	bind:this={ref}
-	data-slot="field-description"
+	data-part="field-description"
 	class={cn(
 		'text-left text-sm leading-normal font-normal text-muted-foreground group-has-data-horizontal/field:text-balance [[data-variant=legend]+&]:-mt-1.5',
 		'last:mt-0 nth-last-2:-mt-1',

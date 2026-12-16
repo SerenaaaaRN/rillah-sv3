@@ -84,7 +84,7 @@
 
 <div
 	bind:this={ref}
-	data-slot="carousel"
+	data-part="carousel"
 	class={cn('relative', className)}
 	role="region"
 	aria-roledescription="carousel"

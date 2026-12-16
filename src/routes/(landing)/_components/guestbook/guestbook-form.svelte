@@ -71,10 +71,7 @@
 				<p class="text-right font-mono text-[11px] text-muted-foreground">{message.length}/300</p>
 			</div>
 			{#if error}
-				<p
-					role="alert"
-					class="border border-destructive/40 bg-destructive/10 px-3 py-2 text-xs text-destructive"
-				>
+				<p role="alert" class="border border-danger/40 bg-danger/10 px-3 py-2 text-xs text-danger">
 					{error}
 				</p>
 			{/if}

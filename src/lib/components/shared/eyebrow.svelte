@@ -25,7 +25,7 @@
 	} = $props();
 </script>
 
-<p bind:this={ref} data-slot="eyebrow" class={cn(eyebrowVariants(), className)} {...restProps}>
+<p bind:this={ref} data-part="eyebrow" class={cn(eyebrowVariants(), className)} {...restProps}>
 	{#if marker !== undefined && marker !== null}
 		<span class="font-display text-base font-bold tracking-normal text-primary not-italic"
 			>{marker}</span

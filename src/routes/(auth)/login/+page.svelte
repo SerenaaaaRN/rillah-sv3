@@ -41,9 +41,9 @@
 			{#if form?.status === 'error'}
 				<div
 					role="alert"
-					class="flex items-center gap-2 rounded-xl border border-destructive/20 bg-destructive/10 p-3 text-sm text-destructive"
+					class="flex items-center gap-2 rounded-xl border border-danger/20 bg-danger/10 p-3 text-sm text-danger"
 				>
-					<span class="size-2 shrink-0 rounded-full bg-destructive"></span>
+					<span class="size-2 shrink-0 rounded-full bg-danger"></span>
 					{form.message}
 				</div>
 			{/if}

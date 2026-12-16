@@ -15,7 +15,7 @@
 
 <legend
 	bind:this={ref}
-	data-slot="field-legend"
+	data-part="field-legend"
 	data-variant={variant}
 	class={cn(
 		'mb-3 font-medium data-[variant=label]:text-sm data-[variant=legend]:text-base',

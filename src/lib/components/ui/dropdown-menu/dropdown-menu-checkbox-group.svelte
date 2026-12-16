@@ -11,6 +11,6 @@
 <DropdownMenuPrimitive.CheckboxGroup
 	bind:ref
 	bind:value
-	data-slot="dropdown-menu-checkbox-group"
+	data-part="dropdown-menu-checkbox-group"
 	{...restProps}
 />

@@ -15,7 +15,7 @@
 </script>
 
 <div
-	data-slot="carousel-content"
+	data-part="carousel-content"
 	class="overflow-hidden"
 	use:emblaCarouselSvelte={{
 		options: {

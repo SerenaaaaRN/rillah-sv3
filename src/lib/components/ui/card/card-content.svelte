@@ -12,7 +12,7 @@
 
 <div
 	bind:this={ref}
-	data-slot="card-content"
+	data-part="card-content"
 	class={cn('flex flex-col gap-3 px-(--card-spacing)', className)}
 	{...restProps}
 >
