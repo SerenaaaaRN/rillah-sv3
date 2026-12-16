@@ -52,8 +52,10 @@
 						<a
 							href={`/admin/certificates/${cert.id}`}
 							class="rounded-none p-2 hover:bg-muted"
-							title="Edit"><Pencil class="size-4" /></a
+							title="Edit"
 						>
+							<Pencil class="size-4" />
+						</a>
 						<DeleteConfirm
 							id={cert.id}
 							invalidateTag="supabase:certificates"

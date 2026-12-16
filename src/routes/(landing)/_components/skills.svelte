@@ -3,6 +3,7 @@
 	import CaretUp from 'phosphor-svelte/lib/CaretUp';
 	import BlurFade from '#lib/components/shared/blur-fade.svelte';
 	import * as SectionHeading from '#lib/components/shared/section-heading/index.js';
+	import SkillLogo from '#lib/components/shared/skill-logo.svelte';
 	import { Badge } from '#lib/components/ui/badge/index.js';
 	import { Button } from '#lib/components/ui/button/index.js';
 	import { Card, CardContent, CardHeader, CardTitle } from '#lib/components/ui/card/index.js';
@@ -23,12 +24,12 @@
 			<div class="mb-6 flex items-start justify-between gap-4">
 				<SectionHeading.Root>
 					<SectionHeading.Eyebrow>Toolkit</SectionHeading.Eyebrow>
-					<SectionHeading.Title
-						>Skills<SectionHeading.Accent>& stack</SectionHeading.Accent></SectionHeading.Title
-					>
-					<SectionHeading.Description
-						>{skillsStats.totalSkills} skills across {skillsStats.totalCategories} categories.</SectionHeading.Description
-					>
+					<SectionHeading.Title>
+						Skills<SectionHeading.Accent>& stack</SectionHeading.Accent>
+					</SectionHeading.Title>
+					<SectionHeading.Description>
+						{skillsStats.totalSkills} skills across {skillsStats.totalCategories} categories.
+					</SectionHeading.Description>
 				</SectionHeading.Root>
 				<Button
 					variant="outline"
@@ -47,14 +48,14 @@
 			</div>
 
 			<div class="relative mb-8 w-full flex-col">
-				<Marquee duration="25s">
-					{#each skills_data_top as skill (skill)}
-						<Badge variant="secondary" size="md" class="mx-1">{skill}</Badge>
+				<Marquee duration="25s" class="[--gap:2rem] md:[--gap:4rem]">
+					{#each skills_data_top as skill (skill.name)}
+						<SkillLogo name={skill.name} icon={skill.icon} />
 					{/each}
 				</Marquee>
-				<Marquee reverse duration="25s">
-					{#each skills_data_bottom as skill (skill)}
-						<Badge variant="secondary" size="md" class="mx-1">{skill}</Badge>
+				<Marquee reverse duration="25s" class="[--gap:2rem] md:[--gap:4rem]">
+					{#each skills_data_bottom as skill (skill.name)}
+						<SkillLogo name={skill.name} icon={skill.icon} />
 					{/each}
 				</Marquee>
 			</div>

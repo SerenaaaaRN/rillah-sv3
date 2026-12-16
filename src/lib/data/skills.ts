@@ -3,6 +3,32 @@ import Code from 'phosphor-svelte/lib/Code';
 import Database from 'phosphor-svelte/lib/Database';
 import Monitor from 'phosphor-svelte/lib/Monitor';
 import Robot from 'phosphor-svelte/lib/Robot';
+import {
+	siBun,
+	siClaudecode,
+	siCloudflareworkers,
+	siCursor,
+	siDrizzle,
+	siFastapi,
+	siGradio,
+	siKeras,
+	siMysql,
+	siNextdotjs,
+	siOpencode,
+	siPandas,
+	siPostgresql,
+	siPython,
+	siPytorch,
+	siReact,
+	siRust,
+	siScikitlearn,
+	siSupabase,
+	siSvelte,
+	siTailwindcss,
+	siTensorflow,
+	siTypescript,
+	type SimpleIcon
+} from 'simple-icons';
 import type { Component } from 'svelte';
 
 export interface SkillCategory {
@@ -40,31 +66,38 @@ export const skills_data: SkillCategory[] = [
 	}
 ];
 
-export const skills_data_top = [
-	'Python',
-	'Typescript',
-	'Rust',
-	'FastAPI',
-	'ReactJS',
-	'NextJS',
-	'Tailwind CSS',
-	'SvelteKit',
-	'Java',
-	'Bun',
-	'ElysiaJS',
-	'ClaudeCode'
+export interface SkillLogo {
+	name: string;
+	icon: SimpleIcon;
+}
+
+export const skills_data_top: SkillLogo[] = [
+	{ name: 'Python', icon: siPython },
+	{ name: 'TypeScript', icon: siTypescript },
+	{ name: 'Rust', icon: siRust },
+	{ name: 'ReactJS', icon: siReact },
+	{ name: 'NextJS', icon: siNextdotjs },
+	{ name: 'SvelteKit', icon: siSvelte },
+	{ name: 'Tailwind CSS', icon: siTailwindcss },
+	{ name: 'FastAPI', icon: siFastapi },
+	{ name: 'Cloudflare', icon: siCloudflareworkers },
+	{ name: 'Bun', icon: siBun },
+	{ name: 'ClaudeCode', icon: siClaudecode },
+	{ name: 'Cursor', icon: siCursor }
 ];
 
-export const skills_data_bottom = [
-	'PostgreSQL',
-	'MySQL',
-	'Python',
-	'Java',
-	'SvelteKit',
-	'FastAPI',
-	'ElysiaJS',
-	'OpenCode',
-	'Antigravity'
+export const skills_data_bottom: SkillLogo[] = [
+	{ name: 'PostgreSQL', icon: siPostgresql },
+	{ name: 'MySQL', icon: siMysql },
+	{ name: 'Supabase', icon: siSupabase },
+	{ name: 'Drizzle ORM', icon: siDrizzle },
+	{ name: 'Tensorflow', icon: siTensorflow },
+	{ name: 'Pandas', icon: siPandas },
+	{ name: 'PyTorch', icon: siPytorch },
+	{ name: 'Scikit-learn', icon: siScikitlearn },
+	{ name: 'Keras', icon: siKeras },
+	{ name: 'Gradio', icon: siGradio },
+	{ name: 'OpenCode', icon: siOpencode }
 ];
 
 export const getAllSkills = (): string[] => {

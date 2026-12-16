@@ -82,8 +82,9 @@
 										type="button"
 										onclick={field.toggleSlugMode}
 										class="rounded-full bg-muted px-2 py-0.5 text-[10px] text-muted-foreground hover:text-foreground"
-										>{field.slugLocked ? 'manual' : 'auto'}</button
 									>
+										{field.slugLocked ? 'manual' : 'auto'}
+									</button>
 								{/if}
 							</Field.Label>
 							<Input
@@ -161,9 +162,9 @@
 		<!-- ui: media + settings -->
 		<aside class="flex flex-col gap-6">
 			<Card class="rounded-none">
-				<CardHeader class="border-b border-border pb-3"
-					><CardTitle class="text-base font-semibold">Project Video</CardTitle></CardHeader
-				>
+				<CardHeader class="border-b border-border pb-3">
+					<CardTitle class="text-base font-semibold">Project Video</CardTitle>
+				</CardHeader>
 				<CardContent class="pt-4">
 					<FileUpload
 						kind="video"
@@ -178,9 +179,9 @@
 				</CardContent>
 			</Card>
 			<Card class="rounded-none">
-				<CardHeader class="border-b border-border pb-3"
-					><CardTitle class="text-base font-semibold">Project Images</CardTitle></CardHeader
-				>
+				<CardHeader class="border-b border-border pb-3">
+					<CardTitle class="text-base font-semibold">Project Images</CardTitle>
+				</CardHeader>
 				<CardContent class="pt-4">
 					<ProjectImagesManager
 						currentImages={project?.image ?? []}
@@ -190,9 +191,9 @@
 				</CardContent>
 			</Card>
 			<Card class="rounded-none">
-				<CardHeader class="border-b border-border pb-3"
-					><CardTitle class="text-base font-semibold">External Resources</CardTitle></CardHeader
-				>
+				<CardHeader class="border-b border-border pb-3">
+					<CardTitle class="text-base font-semibold">External Resources</CardTitle>
+				</CardHeader>
 				<CardContent class="flex flex-col gap-6 pt-6">
 					<Field.Field>
 						<Field.Label>GitHub URL</Field.Label>
@@ -203,9 +204,9 @@
 							placeholder="https://github.com/..."
 							class="rounded-none"
 						/>
-						<Field.Description
-							>Jika tanpa upload foto, thumbnail GitHub dipakai otomatis.</Field.Description
-						>
+						<Field.Description>
+							Jika tanpa upload foto, thumbnail GitHub dipakai otomatis.
+						</Field.Description>
 					</Field.Field>
 					<Field.Field>
 						<Field.Label>Demo URL</Field.Label>
@@ -220,9 +221,9 @@
 				</CardContent>
 			</Card>
 			<Card class="rounded-none">
-				<CardHeader class="border-b border-border pb-3"
-					><CardTitle class="text-base font-semibold">Settings</CardTitle></CardHeader
-				>
+				<CardHeader class="border-b border-border pb-3">
+					<CardTitle class="text-base font-semibold">Settings</CardTitle>
+				</CardHeader>
 				<CardContent class="pt-4">
 					<Field.Field>
 						<Field.Label>Display Order</Field.Label>
@@ -240,12 +241,12 @@
 		<div class="flex items-center justify-between gap-4 lg:col-span-3">
 			{#if error}<p class="text-sm text-danger">{error}</p>{:else}<span></span>{/if}
 			<div class="flex gap-2">
-				<Button type="button" variant="outline" href="/admin/projects" class="rounded-none"
-					>Cancel</Button
-				>
-				<Button type="submit" disabled={isUploading} class="rounded-none"
-					>{mode === 'create' ? 'Create Project' : 'Save Changes'}</Button
-				>
+				<Button type="button" variant="outline" href="/admin/projects" class="rounded-none">
+					Cancel
+				</Button>
+				<Button type="submit" disabled={isUploading} class="rounded-none">
+					{mode === 'create' ? 'Create Project' : 'Save Changes'}
+				</Button>
 			</div>
 		</div>
 	</form>

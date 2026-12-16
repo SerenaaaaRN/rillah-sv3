@@ -94,9 +94,9 @@
 
 		<aside class="flex flex-col gap-6">
 			<Card class="rounded-none">
-				<CardHeader class="border-b border-border pb-3"
-					><CardTitle class="text-base font-semibold">Certificate Media</CardTitle></CardHeader
-				>
+				<CardHeader class="border-b border-border pb-3">
+					<CardTitle class="text-base font-semibold">Certificate Media</CardTitle>
+				</CardHeader>
 				<CardContent class="pt-4">
 					<Field.Field>
 						<Field.Label>Certificate Image</Field.Label>
@@ -110,16 +110,17 @@
 							hint="PNG, JPG up to 5MB"
 							onUploadStateChange={(v) => (isUploading = v)}
 						/>
-						<Field.Description>PNG, JPG up to 5MB — stored in certificate-images.</Field.Description
-						>
+						<Field.Description>
+							PNG, JPG up to 5MB — stored in certificate-images.
+						</Field.Description>
 					</Field.Field>
 				</CardContent>
 			</Card>
 
 			<Card class="rounded-none">
-				<CardHeader class="border-b border-border pb-3"
-					><CardTitle class="text-base font-semibold">Settings</CardTitle></CardHeader
-				>
+				<CardHeader class="border-b border-border pb-3">
+					<CardTitle class="text-base font-semibold">Settings</CardTitle>
+				</CardHeader>
 				<CardContent class="pt-4">
 					<Field.Field>
 						<Field.Label>Display Order</Field.Label>
@@ -137,12 +138,12 @@
 		<div class="flex items-center justify-between gap-4 lg:col-span-3">
 			{#if error}<p class="text-sm text-danger">{error}</p>{:else}<span></span>{/if}
 			<div class="flex gap-2">
-				<Button type="button" variant="outline" href="/admin/certificates" class="rounded-none"
-					>Cancel</Button
-				>
-				<Button type="submit" disabled={isUploading} class="rounded-none"
-					>{mode === 'create' ? 'Create Certificate' : 'Save Changes'}</Button
-				>
+				<Button type="button" variant="outline" href="/admin/certificates" class="rounded-none">
+					Cancel
+				</Button>
+				<Button type="submit" disabled={isUploading} class="rounded-none">
+					{mode === 'create' ? 'Create Certificate' : 'Save Changes'}
+				</Button>
 			</div>
 		</div>
 	</form>

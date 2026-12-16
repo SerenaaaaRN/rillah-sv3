@@ -27,9 +27,9 @@
 
 <p bind:this={ref} data-part="eyebrow" class={cn(eyebrowVariants(), className)} {...restProps}>
 	{#if marker !== undefined && marker !== null}
-		<span class="font-display text-base font-bold tracking-normal text-primary not-italic"
-			>{marker}</span
-		>
+		<span class="font-display text-base font-bold tracking-normal text-primary not-italic">
+			{marker}
+		</span>
 	{/if}
 	{@render children?.()}
 </p>

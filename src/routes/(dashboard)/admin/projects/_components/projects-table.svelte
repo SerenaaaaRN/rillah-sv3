@@ -51,14 +51,14 @@
 				<Table.Cell>
 					<div class="flex flex-wrap gap-1">
 						{#each project.tags.slice(0, 3) as tag (tag)}
-							<Badge variant="outline" class="rounded-none text-[10px] text-muted-foreground"
-								>{tag}</Badge
-							>
+							<Badge variant="outline" class="rounded-none text-[10px] text-muted-foreground">
+								{tag}
+							</Badge>
 						{/each}
 						{#if project.tags.length > 3}
-							<Badge variant="outline" class="rounded-none text-[10px] text-muted-foreground"
-								>+{project.tags.length - 3}</Badge
-							>
+							<Badge variant="outline" class="rounded-none text-[10px] text-muted-foreground">
+								+{project.tags.length - 3}
+							</Badge>
 						{/if}
 					</div>
 				</Table.Cell>
@@ -70,14 +70,18 @@
 								target="_blank"
 								rel="noopener noreferrer"
 								class="rounded-none p-2 transition-colors hover:bg-muted"
-								title="View Demo"><ArrowSquareOut class="size-4" /></a
+								title="View Demo"
 							>
+								<ArrowSquareOut class="size-4" />
+							</a>
 						{/if}
 						<a
 							href={`/admin/projects/${project.id}`}
 							class="rounded-none p-2 transition-colors hover:bg-muted"
-							title="Edit"><Pencil class="size-4" /></a
+							title="Edit"
 						>
+							<Pencil class="size-4" />
+						</a>
 						<DeleteConfirm
 							id={project.id}
 							invalidateTag="supabase:projects"

@@ -175,16 +175,18 @@
 							<div
 								class="absolute inset-0 z-20 flex flex-col items-center justify-center gap-2 bg-danger/10 p-2 text-center backdrop-blur-xs"
 							>
-								<span class="text-[10px] font-semibold tracking-wider text-danger uppercase"
-									>{item.error}</span
-								>
+								<span class="text-[10px] font-semibold tracking-wider text-danger uppercase">
+									{item.error}
+								</span>
 								<Button
 									type="button"
 									variant="danger"
 									size="sm"
 									onclick={() => removeImage(item.id)}
-									class="px-2 py-0.5 text-[9px]">Discard</Button
+									class="px-2 py-0.5 text-[9px]"
 								>
+									Discard
+								</Button>
 							</div>
 						{/if}
 						{#if !item.uploading && !item.error}
@@ -194,16 +196,19 @@
 								<div class="flex items-center justify-between">
 									<span
 										class="max-w-[70%] truncate rounded-none bg-foreground/40 px-1.5 py-0.5 font-mono text-[10px] text-background/70 backdrop-blur-xs"
-										>Saved</span
 									>
+										Saved
+									</span>
 									<Button
 										type="button"
 										variant="danger"
 										size="icon"
 										onclick={() => removeImage(item.id)}
 										class="size-6"
-										title="Remove image"><Trash class="size-4" /></Button
+										title="Remove image"
 									>
+										<Trash class="size-4" />
+									</Button>
 								</div>
 								<div class="flex items-center justify-center gap-2">
 									<Button
@@ -216,8 +221,10 @@
 											'size-8 bg-background/20 text-background backdrop-blur-xs hover:bg-background/30',
 											index === 0 && 'cursor-not-allowed opacity-40'
 										)}
-										title="Move left"><ArrowLeft class="size-4" /></Button
+										title="Move left"
 									>
+										<ArrowLeft class="size-4" />
+									</Button>
 									<Button
 										type="button"
 										variant="ghost"
@@ -228,8 +235,10 @@
 											'size-8 bg-background/20 text-background backdrop-blur-xs hover:bg-background/30',
 											index === items.length - 1 && 'cursor-not-allowed opacity-40'
 										)}
-										title="Move right"><ArrowRight class="size-4" /></Button
+										title="Move right"
 									>
+										<ArrowRight class="size-4" />
+									</Button>
 								</div>
 							</div>
 						{/if}

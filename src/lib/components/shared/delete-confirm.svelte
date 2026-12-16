@@ -42,9 +42,9 @@
 	<AlertDialog.Content class="rounded-none">
 		<AlertDialog.Header>
 			<AlertDialog.Title>Delete {noun}?</AlertDialog.Title>
-			<AlertDialog.Description
-				>This will permanently delete "{title}". This action cannot be undone.</AlertDialog.Description
-			>
+			<AlertDialog.Description>
+				This will permanently delete "{title}". This action cannot be undone.
+			</AlertDialog.Description>
 		</AlertDialog.Header>
 		<AlertDialog.Footer>
 			<AlertDialog.Cancel class="rounded-none">Cancel</AlertDialog.Cancel>

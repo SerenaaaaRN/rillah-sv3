@@ -34,9 +34,9 @@
 					<div class="min-w-0 flex-1">
 						<div class="flex flex-wrap items-baseline gap-2">
 							<span class="font-display text-sm font-semibold">{entry.name}</span>
-							<span class="font-mono text-[11px] text-muted-foreground"
-								>{timeAgo(entry.created_at)}</span
-							>
+							<span class="font-mono text-[11px] text-muted-foreground">
+								{timeAgo(entry.created_at)}
+							</span>
 						</div>
 						<p
 							class="mt-1.5 text-sm leading-relaxed text-pretty wrap-break-word whitespace-pre-wrap"

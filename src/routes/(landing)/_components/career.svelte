@@ -51,9 +51,9 @@
 				</p>
 			{/if}
 		</div>
-		<Badge variant="outline" size="md" class="ml-auto self-start whitespace-nowrap"
-			>{career.duration}</Badge
-		>
+		<Badge variant="outline" size="md" class="ml-auto self-start whitespace-nowrap">
+			{career.duration}
+		</Badge>
 	</div>
 {/snippet}
 

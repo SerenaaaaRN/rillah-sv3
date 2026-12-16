@@ -64,13 +64,13 @@
 <BlurFade delay={0.25} inView>
 	<SectionHeading.Root class="mb-8">
 		<SectionHeading.Eyebrow>Work</SectionHeading.Eyebrow>
-		<SectionHeading.Title as="h1"
-			>Selected <SectionHeading.Accent>projects</SectionHeading.Accent></SectionHeading.Title
-		>
-		<SectionHeading.Description
-			>I have experience working on a wide range of projects, from basic websites to advanced web
-			applications.</SectionHeading.Description
-		>
+		<SectionHeading.Title as="h1">
+			Selected <SectionHeading.Accent>projects</SectionHeading.Accent>
+		</SectionHeading.Title>
+		<SectionHeading.Description>
+			I have experience working on a wide range of projects, from basic websites to advanced web
+			applications.
+		</SectionHeading.Description>
 	</SectionHeading.Root>
 	<MacWindow title="~/projects">
 		<ProjectsToolbar

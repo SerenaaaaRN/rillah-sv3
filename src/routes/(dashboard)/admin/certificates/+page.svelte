@@ -22,9 +22,9 @@
 				Manage your professional certifications — add, edit, or remove them.
 			</p>
 		</div>
-		<Button size="sm" href="/admin/certificates/new"
-			><Plus class="size-4" />Add New Certificate</Button
-		>
+		<Button size="sm" href="/admin/certificates/new">
+			<Plus class="size-4" />Add New Certificate
+		</Button>
 	</header>
 
 	<section aria-label="Certificate statistics" class="grid grid-cols-1 gap-4 md:grid-cols-3">
@@ -36,9 +36,9 @@
 	{#if totalCertificates === 0}
 		<div class="rounded-none border border-dashed border-border p-8 text-center">
 			<p class="text-sm text-muted-foreground">No certificates yet</p>
-			<Button size="sm" href="/admin/certificates/new" class="mt-3"
-				>Create your first certificate →</Button
-			>
+			<Button size="sm" href="/admin/certificates/new" class="mt-3">
+				Create your first certificate →
+			</Button>
 		</div>
 	{:else}
 		<CertificatesTable {certificates} />

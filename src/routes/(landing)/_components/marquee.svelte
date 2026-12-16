@@ -11,7 +11,6 @@
 		vertical = false,
 		repeat = 2,
 		duration = '40s',
-		gap = '1rem',
 		...restProps
 	}: HTMLAttributes<HTMLDivElement> & {
 		children?: Snippet;
@@ -20,7 +19,6 @@
 		vertical?: boolean;
 		repeat?: number;
 		duration?: string;
-		gap?: string;
 	} = $props();
 
 	const repeatList = $derived(Array.from({ length: Math.max(1, repeat) }, (_, index) => index));
@@ -33,7 +31,6 @@
 		className
 	)}
 	style:--duration={duration}
-	style:--gap={gap}
 	{...restProps}
 >
 	{#each repeatList as index (index)}
@@ -41,11 +38,11 @@
 			class={cn(
 				'flex shrink-0 justify-around gap-(--gap) motion-reduce:animate-none',
 				vertical ? 'animate-marquee-vertical flex-col' : 'animate-marquee flex-row',
-				pauseOnHover && 'group-hover:paused',
-				reverse && 'shimmer-reverse'
+				pauseOnHover && 'group-hover:paused'
 			)}
 			aria-hidden={index > 0 ? 'true' : undefined}
 			inert={index > 0 ? true : undefined}
+			style:animation-direction={reverse ? 'reverse' : undefined}
 		>
 			{@render children?.()}
 		</div>

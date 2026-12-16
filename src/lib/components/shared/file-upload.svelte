@@ -134,16 +134,18 @@
 					<div
 						class="absolute inset-0 z-20 flex flex-col items-center justify-center gap-2 bg-danger/10 p-2 text-center backdrop-blur-xs"
 					>
-						<span class="text-[10px] font-semibold tracking-wider text-danger uppercase"
-							>{task.error}</span
-						>
+						<span class="text-[10px] font-semibold tracking-wider text-danger uppercase">
+							{task.error}
+						</span>
 						<Button
 							type="button"
 							variant="danger"
 							size="sm"
 							onclick={removeFile}
-							class="px-2 py-0.5 text-[9px]">Discard</Button
+							class="px-2 py-0.5 text-[9px]"
 						>
+							Discard
+						</Button>
 					</div>
 				{/if}
 				{#if !task.uploading && !task.error}
@@ -157,8 +159,10 @@
 								size="icon"
 								onclick={removeFile}
 								class="size-6"
-								title="Remove {isVideo ? 'video' : 'image'}"><Trash class="size-4" /></Button
+								title="Remove {isVideo ? 'video' : 'image'}"
 							>
+								<Trash class="size-4" />
+							</Button>
 						</div>
 					</div>
 				{/if}
